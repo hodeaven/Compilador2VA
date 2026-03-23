@@ -1,0 +1,49 @@
+int varA = 10;
+int varB = 2;
+float varFlutuante = 1.5;
+char varLetra = 'A';
+char varOutra = 'B';
+boolean varLetrasIguais = varLetra == varOutra;
+
+funcao void funcPulsarMarcador(){
+    print varLetra;
+}
+
+funcao void funcMostrarChar(char varC){
+    print varC;
+}
+
+funcPulsarMarcador();
+funcMostrarChar(varOutra);
+
+funcao int funcPegarValor(int varAux){
+    return varAux;
+}
+
+if(varA > varB){
+    int varInterna = funcPegarValor(varB);
+} else{
+    int varOutraInt = funcPegarValor(varA);
+}
+
+int varSoma = varA + varB;
+
+procedimento procImprimirDobro(int varA){
+    int varDobro = varA * 2;
+    print varDobro; 
+}
+
+boolean varPrintar = true;
+
+procImprimirDobro(varSoma);
+
+funcao int funcCalcular(int var1, int var2){
+    int varResultado = var1 + 1 * 10 / 2;
+    while(var1 < var2){
+        int varCalculo = 1 + varResultado * 3;
+        print varCalculo;
+    }  
+    return varResultado;
+}
+
+int varCalculo = funcCalcular(varA, varB);

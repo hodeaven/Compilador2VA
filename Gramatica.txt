@@ -1,0 +1,85 @@
+-- PARTE INICIAL
+<bloco> ::= <declaracao-variavel>
+            | "if" "(" <expressao> ")" "{" <bloco> "}" <else>
+            | <comando-enquanto>
+            | <declaracao-funcao>
+            | <declaracao-procedimento>
+            | <identificador-procedimento> "(" <lista-parametros> ")" ";" #chamada de procedimento 
+            | <comando-impressao>
+
+
+-- COMANDOS
+<comando-enquanto> ::= "while" "(" <expressao> ")" "{" <bloco> <desvio-incondicional>"}"
+<comando-impressao> ::= "print" (<constante> | <identificador-variavel>) ";"
+
+
+-- DESVIOS
+<else> ::= "else" "{" <bloco> "}" | ε
+
+<desvio-incondicional> ::= "break" ";" | "continue" ";"  | ε
+
+
+--VARIAVEIS
+<especificador-tipo> ::= "int" | "boolean"
+
+<atribuicao-variavel> ::= "=" <expressao>
+
+<identificador-variavel> ::= "var"(<letra-maiuscula> | <letra-minuscula> |  <numero>)+
+
+<declaracao-variavel> ::= <variavel> ";"
+
+<variavel> ::= <especificador-tipo> <identificador-variavel> <atribuicao-variavel>
+
+
+--TERMINAIS
+<letra-maiuscula> ::=| "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+
+<letra-minuscula> ::=  "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+
+<constante> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" 
+
+<booleano> ::= "true" | "false"
+
+
+--EXPRESSOES
+<expressao> ::= <expressao-logica>
+                | <expressao-aritmetica>
+                | <booleano>
+                | <identificador-funcao> "(" <lista-parametros> ")"
+                | <digito>
+
+<expressao-logica> ::= <termo> <operador-logico> <termo>
+
+<termo> ::= <identificador-variavel> | <constante>
+
+<expressao-aritmetica> ::= <termo> <termos-aritmeticos>
+
+<termos-aritmeticos> ::= ε | <operador-aritmetico> <termo>
+
+
+--OPERADORES
+<operador-aritmetico> ::= "+" | "-" | "*" | "/"
+
+<operador-logico> ::= "==" | "!=" | ">" | ">=" | "<" | "<="
+
+
+-- PROCEDIMENTOS
+<identificador-procedimento> ::= "proc"(<letra-maiuscula> | <letra-minuscula> |  <constante>)+
+
+<declaracao-procedimento> ::= "procedimento" <identificador-procedimento> "(" <lista-parametros> ")" "{" <bloco> "}"
+
+
+-- FUNÇOES
+<identificador-funcao> ::= "func"(<letra-maiuscula> | <letra-minuscula> |  <constante>)+ 
+
+<declaracao-funcao> ::= "funcao" <especificador-tipo> <identificador-funcao> "(" <bloco-funcao>
+
+<bloco-funcao> ::= <lista-parametros> ")" "{" <bloco> "return " <identificador-variavel> | <constante> | <boolean> ";" "}"
+
+
+-- PARAMETROS
+<lista-parametros> ::= <declaracao-parametro> <outros-parametros>
+
+<declaracao-parametro> ::= <especificador-tipo> <identificador-variavel>
+
+<outros-parametros> ::= "," <lista-parametros> | ε
